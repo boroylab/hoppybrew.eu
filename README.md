@@ -13,7 +13,7 @@ and the app refuses redirects when it fetches them.
 - `images/`: logo, brand SVGs and screenshots (from the app repo's
   `documents/images/`)
 - `images/social-preview.png`: the picture shown when someone shares a link
-- `video/walkthrough.mp4`: the 40-second film, made from the app's demo data
+- `video/plan.mp4` and `video/brew.mp4`: the two films, made from the app's demo data
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 Brand assets come from the app repo's `documents/images/brand/`:

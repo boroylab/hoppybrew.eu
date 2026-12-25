@@ -10,6 +10,8 @@ and the app refuses redirects when it fetches them.
 
 - `index.html`: the page
 - `assets/style.css`: all styling (no web fonts, no external requests)
+- `assets/dark.css`: the dark colours. The page follows the computer's setting; the
+  button at the top changes it, and the browser remembers the choice
 - `images/`: logo, brand SVGs and screenshots (from the app repo's
   `documents/images/`)
 - `images/social-preview.png`: the picture shown when someone shares a link

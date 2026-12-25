@@ -1,0 +1,27 @@
+/* The dark colours. index.html loads this for a dark computer, and the button
+   on the page turns it on and off. */
+:root {
+  --bg: #0a1420;
+  --bg-alt: #12212f;
+  --surface: #12212f;
+  --text: #f3f8fd;
+  --muted: #a9bdd0;
+  --primary: #ffc933;
+  --primary-hover: #ffd75f;
+  --primary-strong: #ffc933;
+  --primary-line: #ffc933;
+  --primary-foreground: #1a1300;
+  --accent: #254159;
+  --line: #294660;
+  --malt: #f2a82f; --malt-text: #f2a82f;
+  --conditioning: #2fbacd; --conditioning-text: #2fbacd;
+  --brewing: #fd8045; --brewing-text: #fd8c57;
+  --hop: #b2f272; --hop-text: #b2f272;
+  --fermenting: #a673fb; --fermenting-text: #c097fb;
+  --extra: #f8598f; --extra-text: #f887b5;
+  --yeast: #b06ff2; --yeast-text: #c497f2;
+  --water: #6fb6ff; --water-text: #6fb6ff;
+  --glow: 0.24;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
+}
+@media (prefers-contrast: more) { :root { --glow: 0; } }

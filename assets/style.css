@@ -31,33 +31,6 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a1420;
-    --bg-alt: #12212f;
-    --surface: #12212f;
-    --text: #f3f8fd;
-    --muted: #a9bdd0;
-    --primary: #ffc933;
-    --primary-hover: #ffd75f;
-    --primary-strong: #ffc933;
-    --primary-line: #ffc933;
-    --primary-foreground: #1a1300;
-    --accent: #254159;
-    --line: #294660;
-    --malt: #f2a82f; --malt-text: #f2a82f;
-    --conditioning: #2fbacd; --conditioning-text: #2fbacd;
-    --brewing: #fd8045; --brewing-text: #fd8c57;
-    --hop: #b2f272; --hop-text: #b2f272;
-    --fermenting: #a673fb; --fermenting-text: #c097fb;
-    --extra: #f8598f; --extra-text: #f887b5;
-    --yeast: #b06ff2; --yeast-text: #c497f2;
-    --water: #6fb6ff; --water-text: #6fb6ff;
-    --glow: 0.24;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
-  }
-}
-
 @media (prefers-contrast: more) { :root { --glow: 0; } }
 
 * { box-sizing: border-box; }
@@ -97,6 +70,18 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   border-bottom: 1px solid var(--line);
   padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
 }
+.hero { position: relative; }
+.theme {
+  position: absolute; top: 1rem; right: 1.25rem;
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 44px; padding: .4rem 1rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: .95rem; cursor: pointer;
+}
+.theme[hidden] { display: none; }
+.theme:hover { background: var(--accent); }
+.theme svg { width: 1.15rem; height: 1.15rem; }
 .hero-inner {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -109,6 +94,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 .lead { color: var(--muted); max-width: 38rem; margin: 0 0 1.75rem; }
 
 @media (max-width: 640px) {
+  .hero { padding-top: 5rem; }
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-logo { margin-inline: auto; }
   .lead { margin-inline: auto; }

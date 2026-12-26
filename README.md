@@ -1,11 +1,11 @@
 # HoppyBrew website
 
-The website for [HoppyBrew](https://github.com/hoppybrew/hoppybrew),
+The website for [HoppyBrew](https://github.com/boroylab/hoppybrew),
 published with GitHub Pages for <https://hoppybrew.eu/>.
 
-The [shared recipes](https://github.com/hoppybrew/recipes) stay at
-<https://hoppybrew.github.io/recipes/>. Do not set a custom domain on the
-`hoppybrew.github.io` repository: GitHub would then redirect the recipes too,
+The [shared recipes](https://github.com/boroylab/recipes) stay at
+<https://boroylab.github.io/recipes/>. Never set a custom domain on a
+repository called `boroylab.github.io`: GitHub would then redirect the recipes too,
 and the app refuses redirects when it fetches them.
 
 - `index.html`: the front page

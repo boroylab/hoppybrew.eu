@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nainstaluj si HoppyBrew</title>
+  <meta name="description" content="Instalace HoppyBrew doma krok za krokem: na Windows, Mac, Raspberry Pi, NAS nebo linuxový server.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ebf3fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1420" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://hoppybrew.eu/install/cs/">
+  <link rel="alternate" hreflang="en" href="https://hoppybrew.eu/install/">
+  <link rel="alternate" hreflang="sk" href="https://hoppybrew.eu/install/sk/">
+  <link rel="alternate" hreflang="cs" href="https://hoppybrew.eu/install/cs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoppyBrew">
+  <meta property="og:title" content="Nainstaluj si HoppyBrew">
+  <meta property="og:description" content="Instalace HoppyBrew doma krok za krokem: na Windows, Mac, Raspberry Pi, NAS nebo linuxový server.">
+  <meta property="og:url" content="https://hoppybrew.eu/install/cs/">
+  <meta property="og:image" content="https://hoppybrew.eu/images/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon.svg">
+  <link rel="apple-touch-icon" href="../../images/logo.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script src="../../assets/theme.js"></script>
+</head>
+<body class="guide">
+  <a class="skip" href="#main">Přeskočit na obsah</a>
+
+  <header class="hero">
+    <button class="theme" id="theme" type="button" data-light="Světlý režim" data-dark="Tmavý režim" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
+      <span></span>
+    </button>
+    <div class="wrap">
+      <a class="home" href="../../"><img src="../../images/icon-small.svg" width="40" height="40" alt="">HoppyBrew</a>
+      <h1>Nainstaluj si HoppyBrew</h1>
+      <p class="lead">HoppyBrew běží na tvém počítači. Telefon a ostatní počítače v domácnosti ho otevřou v prohlížeči. Je zdarma a předem není potřeba nic vyplňovat.</p>
+      <nav class="langs" aria-label="Language"><a href="../../install/" lang="en" hreflang="en">English</a><a href="../../install/sk/" lang="sk" hreflang="sk">Slovenčina</a><a href="../../install/cs/" lang="cs" hreflang="cs" aria-current="page">Čeština</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="start">
+      <h2 id="start" class="band">1. Spusť ho na počítači</h2>
+      <p>Vyber počítač, na kterém HoppyBrew poběží. Musí být zapnutý, když HoppyBrew používáš. Docker je bezplatný program, ve kterém běží.</p>
+      <details name="computer" id="win">
+        <summary>Windows</summary>
+        <ol>
+          <li>Potřebuješ 64bitový Windows 10 nebo 11 a 8 GB paměti.</li>
+          <li>Nainstaluj <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, spusť ho a přijmi podmínky. Pro osobní použití je zdarma.</li>
+          <li>V Docker Desktop otevři <b>Settings → General</b> a zaškrtni <b>Start Docker Desktop when you sign in to your computer</b>.</li>
+          <li>Otevři nabídku Start, napiš <b>PowerShell</b> a stiskni Enter. Zkopíruj tyto řádky, vlož je tam a stiskni Enter:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-3" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-3"><code>mkdir hoppybrew
+cd hoppybrew
+curl.exe -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+        <p>Píše Docker Desktop, že chybí WSL? Klikni v nabídce Start na PowerShell pravým tlačítkem, vyber <b>Spustit jako správce</b>, napiš <code>wsl --install</code> a restartuj počítač.</p>
+      </details>
+      <details name="computer" id="mac">
+        <summary>Mac</summary>
+        <ol>
+          <li>Nainstaluj <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop</a>. Jestli potřebuješ verzi pro Apple silicon (M1 a novější), nebo pro Intel, zjistíš v nabídce <b>Apple → O tomto Macu</b>.</li>
+          <li>Spusť ho a přijmi podmínky. Pro osobní použití je zdarma.</li>
+          <li>V Docker Desktop otevři <b>Settings → General</b> a zaškrtni <b>Start Docker Desktop when you sign in to your computer</b>.</li>
+          <li>Stiskni Cmd + mezerník, napiš <b>Terminal</b> a stiskni Enter. Zkopíruj tyto řádky, vlož je tam a stiskni Enter:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-4" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-4"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details name="computer" id="pi">
+        <summary>Raspberry Pi</summary>
+        <ol>
+          <li>Potřebuješ Raspberry Pi 4 nebo 5 s <b>64bitovým</b> Raspberry Pi OS. SSD vydrží déle než SD karta.</li>
+          <li>Otevři na něm terminál a nainstaluj Docker. Raspberry Pi se na konci restartuje:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-5" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-5"><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+sudo reboot</code></pre>
+            </div>
+          </li>
+          <li>Znovu otevři terminál a spusť HoppyBrew:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-6" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-6"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details name="computer" id="nas">
+        <summary>NAS (Synology, QNAP)</summary>
+        <ol>
+          <li>Stáhni si do počítače soubor <a href="https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml">compose.yaml</a>.</li>
+          <li><b>Synology</b> (DSM 7.2 nebo novější): nainstaluj <b>Container Manager</b> z Centra balíčků. Ve File Station vytvoř složku pro HoppyBrew. V Container Manager otevři <b>Projekt</b>, vyber <b>Vytvořit</b>, pojmenuj ho <code>hoppybrew</code>, vyber složku a nahraj soubor.</li>
+          <li><b>QNAP</b>: nainstaluj <b>Container Station 3</b> z App Center. Vytvoř aplikaci, pojmenuj ji <code>hoppybrew</code> a vlož do ní text souboru.</li>
+          <li>Spusť ji.</li>
+        </ol>
+        <p>Jiné systémy mají něco podobného, často pod názvem stack nebo compose projekt. NAS potřebuje 64bitový procesor.</p>
+      </details>
+      <details name="computer" id="linux">
+        <summary>Linuxový server</summary>
+        <ol>
+          <li>Nainstaluj <a href="https://docs.docker.com/engine/install/">Docker Engine</a> s doplňkem Compose.</li>
+          <li>Spusť HoppyBrew:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-7" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-7"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <p>Při prvním spuštění se HoppyBrew stahuje, trvá to několik minut.</p>
+    </section>
+
+    <section aria-labelledby="open">
+      <h2 id="open" class="band">2. Otevři ho a vyber si jméno</h2>
+      <div class="beside">
+      <div>
+      <p>Na stejném počítači otevři <a href="http://localhost:3010">http://localhost:3010</a>. Pokud běží na Raspberry Pi, NAS nebo serveru, otevři na jiném počítači v domácnosti <code>http://<i>jeho adresa</i>:3010</code>.</p>
+      <ul>
+        <li>Vyber jazyk, svoje jméno a heslo a stiskni <b>Začít vařit</b>.</li>
+        <li>Už máš HoppyBrew na jiném počítači? <b>Obnovit zálohu</b> přenese všechno sem.</li>
+        <li><b>Nejdřív se porozhlédni</b> naplní HoppyBrew ukázkovým pivovarem. Jedním kliknutím ho zase odstraníš.</li>
+      </ul>
+      <details>
+        <summary>Jak zjistím adresu počítače?</summary>
+        <ul>
+          <li><b>Windows</b>: napiš v PowerShell <code>ipconfig</code>. Je to číslo za <b>IPv4 Address</b>.</li>
+          <li><b>Mac</b>: <b>Nastavení systému → Wi-Fi → Podrobnosti</b>.</li>
+          <li><b>Raspberry Pi a Linux</b>: napiš <code>hostname -I</code>. Je to první číslo.</li>
+          <li><b>NAS</b>: je v adrese, na které NAS otevíráš.</li>
+        </ul>
+        <p>Často vypadá takhle: <code>192.168.1.20</code>.</p>
+      </details>
+      </div>
+      <figure class="pic welcome">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../images/install-welcome-cs-dark.webp">
+          <img src="../../images/install-welcome-cs-light.webp" width="630" height="960" loading="lazy" alt="Uvítací stránka s jazykem, jménem, heslem a tlačítkem Začít vařit">
+        </picture>
+      </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="phone">
+      <h2 id="phone" class="band">3. Používej ho v telefonu</h2>
+      <p>Otevři HoppyBrew na počítači přes jeho adresu, ne jako <code>localhost</code>. Karta <b>Začínáme</b> na přehledu pak ukáže čtverec. Namiř na něj fotoaparát telefonu. Telefon musí být na stejné Wi-Fi.</p>
+      <figure class="pic phone">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../images/install-phone-cs-dark.webp">
+          <img src="../../images/install-phone-cs-light.webp" width="1300" height="310" loading="lazy" alt="Čtverec pro telefon v kartě Začínáme s adresou počítače">
+        </picture>
+        <figcaption>U tebe tam bude adresa tvého počítače.</figcaption>
+      </figure>
+      <p>Telefon se nepřipojí? Obvykle ho blokuje firewall počítače. Povol ve své síti port 3010.</p>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code" class="band">Ptá se na kód?</h2>
+      <div class="beside">
+      <div>
+      <p>Uvítací stránka je jen pro tebe. Bez kódu funguje z domácí sítě první hodinu po spuštění. Jinak chce kód, který vidíš jen ty. Na počítači, kde HoppyBrew běží, napiš ve složce <code>hoppybrew</code>:</p>
+      <div class="code">
+        <button class="copy" type="button" data-copy="cmd-8" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-8"><code>docker compose logs app</code></pre>
+      </div>
+      <p>Na NAS je kód v záznamu (logu) kontejneru <code>app</code>. Nebo HoppyBrew restartuj: začne nová hodina. Jakmile si vybereš jméno, stránka zmizí.</p>
+      </div>
+      <figure class="pic code">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../../images/install-code-cs-dark.webp">
+          <img src="../../images/install-code-cs-light.webp" width="630" height="705" loading="lazy" alt="Uvítací stránka, která chce kód">
+        </picture>
+      </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="later">
+      <h2 id="later" class="band">Později</h2>
+      <ul>
+        <li><b>Zálohuj.</b> <b>Nastavení → Záloha → Stáhnout zálohu</b> ti dá všechno v jednom souboru. Ulož ho na jiný počítač.</li>
+        <li><b>Aktualizuj.</b> Nejdřív si udělej zálohu. Potom napiš ve složce <code>hoppybrew</code> tohle. Na NAS vyměň soubor v projektu a znovu ho spusť.
+          <p class="os">Windows</p>
+          <div class="code">
+            <button class="copy" type="button" data-copy="cmd-1" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-1"><code>curl.exe -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+          </div>
+          <p class="os">Mac, Raspberry Pi a Linux</p>
+          <div class="code">
+            <button class="copy" type="button" data-copy="cmd-2" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-2"><code>curl -fLO https://github.com/hoppybrew/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+          </div>
+        </li>
+        <li><b>Mimo domov</b> používej VPN, například Tailscale nebo WireGuard. Neotvírej port 3010 v routeru.</li>
+        <li><b>Zastavíš ho</b> příkazem <code>docker compose down</code>. Tvoje data zůstanou. Nikdy nepřidávej <code>-v</code>: to data smaže.</li>
+      </ul>
+      <p>Nedaří se? Zeptej se v <a href="https://github.com/hoppybrew/hoppybrew/discussions">diskusích na GitHubu</a>, klidně česky. Technické podrobnosti jsou na <a href="https://github.com/hoppybrew/hoppybrew/blob/main/docs/install.md">stránce projektu</a> (anglicky).</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Asbjorn Bordoy · Licence <a href="https://github.com/hoppybrew/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
+      <p><a href="../../">hoppybrew.eu</a></p>
+    </div>
+  </footer>
+
+  <script src="../../assets/page.js"></script>
+</body>
+</html>

@@ -80,7 +80,7 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#install">Get started</a>
-          <a class="btn btn-ghost" href="https://github.com/hoppybrew/hoppybrew">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">View on GitHub</a>
         </div>
       </div>
     </div>
@@ -212,13 +212,13 @@
       <div class="code">
         <button class="copy" type="button" data-copy="install-cmd" aria-label="Copy the install commands">Copy</button>
 <pre id="install-cmd"><code>mkdir hoppybrew &amp;&amp; cd hoppybrew
-curl -fsSLO https://raw.githubusercontent.com/hoppybrew/hoppybrew/main/docker-compose.example.yml
-curl -fsSL -o .env https://raw.githubusercontent.com/hoppybrew/hoppybrew/main/.env.example
+curl -fsSLO https://raw.githubusercontent.com/boroylab/hoppybrew/main/docker-compose.example.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/boroylab/hoppybrew/main/.env.example
 # fill in SECRET_KEY and DATABASE_PASSWORD in .env (openssl rand -hex 32 prints one)
 docker compose -f docker-compose.example.yml up -d
 docker compose -f docker-compose.example.yml logs app   # the admin password, shown once</code></pre>
       </div>
-      <p>Open <code>http://localhost:3010/</code> on the server and sign in as <code>admin</code>. Set <code>HOPPYBREW_DEMO_DATA=true</code> in <code>.env</code> before the first start for a demo brewery to look around in. The <a href="https://github.com/hoppybrew/hoppybrew#quick-start">quick start in the README</a> explains each step, and how to reach HoppyBrew from other devices.</p>
+      <p>Open <code>http://localhost:3010/</code> on the server and sign in as <code>admin</code>. Set <code>HOPPYBREW_DEMO_DATA=true</code> in <code>.env</code> before the first start for a demo brewery to look around in. The <a href="https://github.com/boroylab/hoppybrew#quick-start">quick start in the README</a> explains each step, and how to reach HoppyBrew from other devices.</p>
     </section>
 
     <section class="wrap" id="why" aria-labelledby="why-title">
@@ -242,16 +242,16 @@ docker compose -f docker-compose.example.yml logs app   # the admin password, sh
       </div>
       <div class="panel" id="help">
         <h2 class="band">Help and ideas</h2>
-        <p>Questions, ideas and show-and-tell go to <a href="https://github.com/hoppybrew/hoppybrew/discussions">GitHub Discussions</a>. Found a bug? Open an <a href="https://github.com/hoppybrew/hoppybrew/issues">issue</a>. See what is planned in the <a href="https://github.com/hoppybrew/hoppybrew/blob/main/ROADMAP.md">roadmap</a>.</p>
-        <p>Browse the <a href="https://hoppybrew.github.io/recipes/">shared recipes collection</a> in your browser, or as files on <a href="https://github.com/hoppybrew/recipes">GitHub</a>.</p>
+        <p>Questions, ideas and show-and-tell go to <a href="https://github.com/boroylab/hoppybrew/discussions">GitHub Discussions</a>. Found a bug? Open an <a href="https://github.com/boroylab/hoppybrew/issues">issue</a>. See what is planned in the <a href="https://github.com/boroylab/hoppybrew/blob/main/ROADMAP.md">roadmap</a>.</p>
+        <p>Browse the <a href="https://boroylab.github.io/recipes/">shared recipes collection</a> in your browser, or as files on <a href="https://github.com/boroylab/recipes">GitHub</a>.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <p>© 2026 Asbjorn Bordoy · Licensed under the <a href="https://github.com/hoppybrew/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
-      <p><a href="https://github.com/hoppybrew/hoppybrew">HoppyBrew on GitHub</a></p>
+      <p>© 2026 Asbjorn Bordoy · Licensed under the <a href="https://github.com/boroylab/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
+      <p><a href="https://github.com/boroylab/hoppybrew">HoppyBrew on GitHub</a></p>
     </div>
   </footer>
 

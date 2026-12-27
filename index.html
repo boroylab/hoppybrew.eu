@@ -10,6 +10,10 @@
   <meta name="theme-color" content="#0a1420" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://hoppybrew.eu/">
+  <link rel="alternate" hreflang="en" href="https://hoppybrew.eu/">
+  <link rel="alternate" hreflang="sk" href="https://hoppybrew.eu/sk/">
+  <link rel="alternate" hreflang="cs" href="https://hoppybrew.eu/cs/">
+  <link rel="alternate" hreflang="x-default" href="https://hoppybrew.eu/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HoppyBrew">
   <meta property="og:title" content="HoppyBrew: your recipes, your server, your data">
@@ -29,11 +33,31 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <button class="theme" id="theme" type="button" data-light="Light mode" data-dark="Dark mode" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
-      <span></span>
-    </button>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="home" href="./"><img src="images/icon-small.svg" width="36" height="36" alt="">HoppyBrew</a>
+      <nav class="menu" aria-label="Main menu">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="install/">Install</a>
+        <a href="#help">Help</a>
+        <a href="#support">Support</a>
+      </nav>
+      <details class="lang" id="lang">
+        <summary aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10"></path></svg><span>English</span></summary>
+        <nav aria-label="Language">
+          <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="sk/" lang="sk" hreflang="sk">Slovenčina</a>
+          <a href="cs/" lang="cs" hreflang="cs">Čeština</a>
+        </nav>
+      </details>
+      <button class="theme" id="theme" type="button" data-light="Light mode" data-dark="Dark mode" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <div class="hero">
     <div class="wrap hero-inner">
       <img class="hero-logo" src="images/logo.png" width="240" height="240" alt="HoppyBrew logo">
       <div>
@@ -47,12 +71,12 @@
           In English, Slovak and Czech.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="#install">Get started</a>
+          <a class="btn btn-primary" href="install/">Get started</a>
           <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">View on GitHub</a>
         </div>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="main">
     <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
@@ -184,8 +208,6 @@
       </ol>
       <div class="actions">
         <a class="btn btn-primary" href="install/">Installation guide</a>
-        <a class="btn btn-ghost" href="install/sk/" lang="sk" hreflang="sk">Návod po slovensky</a>
-        <a class="btn btn-ghost" href="install/cs/" lang="cs" hreflang="cs">Návod česky</a>
       </div>
     </section>
 
@@ -199,7 +221,7 @@
       </ul>
     </section>
 
-    <section class="wrap split" aria-label="Support and breweries">
+    <section class="wrap split" aria-label="Support and help">
       <div class="panel" id="support">
         <h2 class="band">Support</h2>
         <p>HoppyBrew is free and keeps your brewing data on your own server; donations help keep it maintained.</p>
@@ -226,7 +248,7 @@
   <dialog class="viewer" id="viewer" aria-label="Screenshot">
     <div class="viewer-bar">
       <p id="viewer-title" aria-live="polite"></p>
-      <button type="button" id="viewer-zoom" aria-pressed="false">Zoom in</button>
+      <button type="button" id="viewer-zoom" aria-pressed="false" data-in="Zoom in" data-out="Zoom out">Zoom in</button>
       <button type="button" id="viewer-close">Close</button>
     </div>
     <div class="viewer-stage" id="viewer-stage"><img id="viewer-img" alt=""></div>
@@ -235,90 +257,6 @@
   </dialog>
 
   <script src="assets/page.js"></script>
-  <script>
-    // A film plays while it is on screen, one at a time. It is fetched only then, and does not
-    // start by itself for somebody who asked for less movement or less data.
-    ;(function () {
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      var saving = navigator.connection && navigator.connection.saveData
-      if (calm || saving || !('IntersectionObserver' in window)) return
-      var films = Array.from(document.querySelectorAll('.walkthrough video'))
-      var visible = new Set()
-      var ours = null // the film this script started
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) visible.add(entry.target)
-          else visible.delete(entry.target)
-        })
-        var next = films.find(function (film) { return visible.has(film) }) || null
-        if (next === ours) return
-        films.forEach(function (film) { if (film !== next) film.pause() })
-        ours = next
-        var started = next && next.play()
-        if (started) started.catch(function () {})
-      }, { threshold: .6 })
-      films.forEach(function (film) { observer.observe(film) })
-    })()
-
-    // Screenshots open large over the page. A click on the large one zooms in
-    // where you clicked. Without this script each one is a link to its picture.
-    ;(function () {
-      var viewer = document.getElementById('viewer')
-      if (!viewer.showModal) return
-      var links = Array.prototype.slice.call(document.querySelectorAll('.zoom'))
-      var stage = document.getElementById('viewer-stage')
-      var img = document.getElementById('viewer-img')
-      var zoomButton = document.getElementById('viewer-zoom')
-      var current = 0
-
-      function setZoom(on, x, y) {
-        var box = img.getBoundingClientRect()
-        var fx = x === undefined ? .5 : (x - box.left) / box.width
-        var fy = y === undefined ? .5 : (y - box.top) / box.height
-        viewer.classList.toggle('zoomed', on)
-        img.style.width = on ? Math.max(box.width * 2, img.naturalWidth / 2) + 'px' : ''
-        zoomButton.textContent = on ? 'Zoom out' : 'Zoom in'
-        zoomButton.setAttribute('aria-pressed', String(on))
-        if (on) {
-          stage.scrollLeft = img.offsetWidth * fx - stage.clientWidth / 2
-          stage.scrollTop = img.offsetHeight * fy - stage.clientHeight / 2
-        }
-      }
-      function show(index) {
-        current = (index + links.length) % links.length
-        var small = links[current].querySelector('img')
-        var source = links[current].querySelector('source')
-        setZoom(false)
-        // The picture for the light or the dark page, whichever is on screen.
-        img.src = window.matchMedia(source.media).matches ? source.srcset : small.getAttribute('src')
-        img.alt = small.alt
-        document.getElementById('viewer-title').textContent =
-          links[current].closest('figure').querySelector('figcaption').textContent
-      }
-
-      links.forEach(function (link, index) {
-        link.addEventListener('click', function (event) {
-          if (event.ctrlKey || event.metaKey || event.shiftKey) return
-          event.preventDefault()
-          show(index)
-          viewer.showModal()
-        })
-      })
-      img.addEventListener('click', function (event) {
-        setZoom(!viewer.classList.contains('zoomed'), event.clientX, event.clientY)
-      })
-      zoomButton.addEventListener('click', function () { setZoom(!viewer.classList.contains('zoomed')) })
-      stage.addEventListener('click', function (event) { if (event.target === stage) viewer.close() })
-      document.getElementById('viewer-close').addEventListener('click', function () { viewer.close() })
-      document.getElementById('viewer-prev').addEventListener('click', function () { show(current - 1) })
-      document.getElementById('viewer-next').addEventListener('click', function () { show(current + 1) })
-      viewer.addEventListener('keydown', function (event) {
-        // Zoomed in, the arrow keys move the picture instead.
-        if (viewer.classList.contains('zoomed')) return
-        if (event.key === 'ArrowLeft') show(current - 1)
-        if (event.key === 'ArrowRight') show(current + 1)
-      })
-    })()
-  </script>
+  <script src="assets/front.js"></script>
 </body>
 </html>

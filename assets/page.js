@@ -33,3 +33,14 @@ document.querySelectorAll('button[data-copy]').forEach(function (button) {
   var asked = location.hash && document.getElementById(location.hash.slice(1))
   if (asked && asked.tagName === 'DETAILS') asked.open = true
 })()
+
+// The language menu closes on a press beside it, and with Escape.
+;(function () {
+  var menu = document.getElementById('lang')
+  document.addEventListener('click', function (event) { if (!menu.contains(event.target)) menu.open = false })
+  menu.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !menu.open) return
+    menu.open = false
+    menu.querySelector('summary').focus()
+  })
+})()

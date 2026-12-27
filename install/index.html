@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install HoppyBrew</title>
+  <meta name="description" content="Install HoppyBrew at home, step by step: on Windows, a Mac, a Raspberry Pi, a NAS or a Linux server.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ebf3fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1420" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://hoppybrew.eu/install/">
+  <link rel="alternate" hreflang="en" href="https://hoppybrew.eu/install/">
+  <link rel="alternate" hreflang="sk" href="https://hoppybrew.eu/install/sk/">
+  <link rel="alternate" hreflang="cs" href="https://hoppybrew.eu/install/cs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoppyBrew">
+  <meta property="og:title" content="Install HoppyBrew">
+  <meta property="og:description" content="Install HoppyBrew at home, step by step: on Windows, a Mac, a Raspberry Pi, a NAS or a Linux server.">
+  <meta property="og:url" content="https://hoppybrew.eu/install/">
+  <meta property="og:image" content="https://hoppybrew.eu/images/social-preview.png">
+  <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+  <link rel="apple-touch-icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script src="../assets/theme.js"></script>
+</head>
+<body class="guide">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <button class="theme" id="theme" type="button" data-light="Light mode" data-dark="Dark mode" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
+      <span></span>
+    </button>
+    <div class="wrap">
+      <a class="home" href="../"><img src="../images/icon-small.svg" width="40" height="40" alt="">HoppyBrew</a>
+      <h1>Install HoppyBrew</h1>
+      <p class="lead">HoppyBrew runs on a computer of yours. Your phone and the other computers in the house open it in the browser. It is free, and there is nothing to fill in beforehand.</p>
+      <nav class="langs" aria-label="Language"><a href="../install/" lang="en" hreflang="en" aria-current="page">English</a><a href="../install/sk/" lang="sk" hreflang="sk">Slovenčina</a><a href="../install/cs/" lang="cs" hreflang="cs">Čeština</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="start">
+      <h2 id="start" class="band">1. Start it on your computer</h2>
+      <p>Choose the computer HoppyBrew will run on. It has to be on while you use HoppyBrew. Docker is the free program that runs it.</p>
+      <details name="computer" id="win">
+        <summary>Windows</summary>
+        <ol>
+          <li>You need 64-bit Windows 10 or 11 and 8 GB of memory.</li>
+          <li>Install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, start it and accept the terms. It is free for personal use.</li>
+          <li>In Docker Desktop, open <b>Settings → General</b> and tick <b>Start Docker Desktop when you sign in to your computer</b>.</li>
+          <li>Open the Start menu, type <b>PowerShell</b> and press Enter. Copy these lines, paste them there and press Enter:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-3" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-3"><code>mkdir hoppybrew
+cd hoppybrew
+curl.exe -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+        <p>Does Docker Desktop say that WSL is missing? Right-click PowerShell in the Start menu, choose <b>Run as administrator</b>, type <code>wsl --install</code> and restart the computer.</p>
+      </details>
+      <details name="computer" id="mac">
+        <summary>Mac</summary>
+        <ol>
+          <li>Install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop</a>. <b>Apple menu → About This Mac</b> says whether you need the one for Apple silicon (M1 or newer) or for Intel.</li>
+          <li>Start it and accept the terms. It is free for personal use.</li>
+          <li>In Docker Desktop, open <b>Settings → General</b> and tick <b>Start Docker Desktop when you sign in to your computer</b>.</li>
+          <li>Press Cmd + Space, type <b>Terminal</b> and press Enter. Copy these lines, paste them there and press Enter:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-4" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-4"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details name="computer" id="pi">
+        <summary>Raspberry Pi</summary>
+        <ol>
+          <li>You need a Raspberry Pi 4 or 5 with the <b>64-bit</b> Raspberry Pi OS. An SSD lasts longer than an SD card.</li>
+          <li>Open a terminal on the Pi and install Docker. The Pi restarts at the end:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-5" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-5"><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+sudo reboot</code></pre>
+            </div>
+          </li>
+          <li>Open the terminal again, and start HoppyBrew:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-6" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-6"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details name="computer" id="nas">
+        <summary>NAS (Synology, QNAP)</summary>
+        <ol>
+          <li>Download <a href="https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml">compose.yaml</a> to your computer.</li>
+          <li><b>Synology</b> (DSM 7.2 or newer): install <b>Container Manager</b> from the Package Center. Make a folder for HoppyBrew in File Station. In Container Manager, open <b>Project</b>, choose <b>Create</b>, name it <code>hoppybrew</code>, choose the folder and upload the file.</li>
+          <li><b>QNAP</b>: install <b>Container Station 3</b> from the App Center. Create an application, name it <code>hoppybrew</code> and paste in the text of the file.</li>
+          <li>Start it.</li>
+        </ol>
+        <p>Other systems have something similar, often called a stack or a compose project. The NAS needs a 64-bit processor.</p>
+      </details>
+      <details name="computer" id="linux">
+        <summary>Linux server</summary>
+        <ol>
+          <li>Install <a href="https://docs.docker.com/engine/install/">Docker Engine</a> with the Compose plugin.</li>
+          <li>Start HoppyBrew:
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-7" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-7"><code>mkdir hoppybrew
+cd hoppybrew
+curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <p>The first start downloads HoppyBrew and takes a few minutes.</p>
+    </section>
+
+    <section aria-labelledby="open">
+      <h2 id="open" class="band">2. Open it and choose your name</h2>
+      <div class="beside">
+      <div>
+      <p>On the same computer, open <a href="http://localhost:3010">http://localhost:3010</a>. For a Raspberry Pi, a NAS or a server, open <code>http://<i>its address</i>:3010</code> on another computer in the house.</p>
+      <ul>
+        <li>Choose the language, your name and a password, and press <b>Start brewing</b>.</li>
+        <li>Did you use HoppyBrew on another computer? <b>Restore a backup</b> brings everything over.</li>
+        <li><b>Look around first</b> fills HoppyBrew with a made-up brewery. One click removes it again.</li>
+      </ul>
+      <details>
+        <summary>How do I find the address of the computer?</summary>
+        <ul>
+          <li><b>Windows</b>: type <code>ipconfig</code> in PowerShell. It is the number after <b>IPv4 Address</b>.</li>
+          <li><b>Mac</b>: <b>System Settings → Wi-Fi → Details</b>.</li>
+          <li><b>Raspberry Pi and Linux</b>: type <code>hostname -I</code>. It is the first number.</li>
+          <li><b>NAS</b>: it is in the address you open the NAS with.</li>
+        </ul>
+        <p>It often looks like <code>192.168.1.20</code>.</p>
+      </details>
+      </div>
+      <figure class="pic welcome">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../images/install-welcome-en-dark.webp">
+          <img src="../images/install-welcome-en-light.webp" width="630" height="960" loading="lazy" alt="The welcome page with language, name, password and the button Start brewing">
+        </picture>
+      </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="phone">
+      <h2 id="phone" class="band">3. Use it on your phone</h2>
+      <p>Open HoppyBrew on the computer by its address, not as <code>localhost</code>. <b>Getting started</b> on the dashboard then shows a square. Point the phone’s camera at it. The phone has to be on the same Wi-Fi.</p>
+      <figure class="pic phone">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../images/install-phone-en-dark.webp">
+          <img src="../images/install-phone-en-light.webp" width="1300" height="310" loading="lazy" alt="The square for the phone in Getting started, with the address of the computer">
+        </picture>
+        <figcaption>Yours shows the address of your own computer.</figcaption>
+      </figure>
+      <p>Does the phone not get through? Then the computer’s firewall usually stops it. Allow port 3010 in your own network.</p>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code" class="band">Does it ask for a code?</h2>
+      <div class="beside">
+      <div>
+      <p>The welcome page is for you alone. It works without a code from your home network in the first hour after the start. Otherwise it asks for a code that only you can see. Type this on the computer HoppyBrew runs on, in the folder <code>hoppybrew</code>:</p>
+      <div class="code">
+        <button class="copy" type="button" data-copy="cmd-8" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-8"><code>docker compose logs app</code></pre>
+      </div>
+      <p>On a NAS, the code is in the log of the container <code>app</code>. Or restart HoppyBrew: that starts a new hour. Once you have chosen your name, the page is gone.</p>
+      </div>
+      <figure class="pic code">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../images/install-code-en-dark.webp">
+          <img src="../images/install-code-en-light.webp" width="630" height="705" loading="lazy" alt="The welcome page asking for a code">
+        </picture>
+      </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="later">
+      <h2 id="later" class="band">Later</h2>
+      <ul>
+        <li><b>Back up.</b> <b>Settings → Backup → Download backup</b> gives you everything in one file. Keep it on another computer.</li>
+        <li><b>Update.</b> Make a backup first. Then type this in the folder <code>hoppybrew</code>. On a NAS, replace the file in the project and start it again.
+          <p class="os">Windows</p>
+          <div class="code">
+            <button class="copy" type="button" data-copy="cmd-1" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-1"><code>curl.exe -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+          </div>
+          <p class="os">Mac, Raspberry Pi and Linux</p>
+          <div class="code">
+            <button class="copy" type="button" data-copy="cmd-2" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-2"><code>curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
+docker compose up -d</code></pre>
+          </div>
+          <p>Changed something in <code>compose.yaml</code> yourself, such as the port? Then do not fetch the file again, or your change is gone. Open it, change only the number at the end of the line <code>image: ghcr.io/boroylab/hoppybrew</code> to that of the <a href="https://github.com/boroylab/hoppybrew/releases/latest">newest version</a>, and run <code>docker compose up -d</code>.</p>
+        </li>
+        <li><b>From outside the house</b>, use a VPN such as Tailscale or WireGuard. Do not open port 3010 in your router.</li>
+        <li><b>Stop it</b> with <code>docker compose down</code>. Your data stays. Never add <code>-v</code>: that deletes the data.</li>
+      </ul>
+      <p>Stuck? Ask in <a href="https://github.com/boroylab/hoppybrew/discussions">GitHub Discussions</a>. The <a href="https://github.com/boroylab/hoppybrew/blob/main/docs/install.md">page in the project</a> has the technical details.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Asbjorn Bordoy · Licensed under the <a href="https://github.com/boroylab/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
+      <p><a href="../">hoppybrew.eu</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/page.js"></script>
+</body>
+</html>

@@ -28,18 +28,37 @@
 <body class="guide">
   <a class="skip" href="#main">Přeskočit na obsah</a>
 
-  <header class="hero">
-    <button class="theme" id="theme" type="button" data-light="Světlý režim" data-dark="Tmavý režim" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
-      <span></span>
-    </button>
-    <div class="wrap">
-      <a class="home" href="../../"><img src="../../images/icon-small.svg" width="40" height="40" alt="">HoppyBrew</a>
-      <h1>Nainstaluj si HoppyBrew</h1>
-      <p class="lead">HoppyBrew běží na tvém počítači. Telefon a ostatní počítače v domácnosti ho otevřou v prohlížeči. Je zdarma a předem není potřeba nic vyplňovat.</p>
-      <nav class="langs" aria-label="Language"><a href="../../install/" lang="en" hreflang="en">English</a><a href="../../install/sk/" lang="sk" hreflang="sk">Slovenčina</a><a href="../../install/cs/" lang="cs" hreflang="cs" aria-current="page">Čeština</a></nav>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="home" href="../../cs/"><img src="../../images/icon-small.svg" width="36" height="36" alt="">HoppyBrew</a>
+      <nav class="menu" aria-label="Hlavní nabídka">
+        <a href="../../cs/#features">Funkce</a>
+        <a href="../../cs/#screenshots">Ukázky</a>
+        <a href="../../install/cs/" aria-current="page">Instalace</a>
+        <a href="../../cs/#help">Pomoc</a>
+        <a href="../../cs/#support">Podpora</a>
+      </nav>
+      <details class="lang" id="lang">
+        <summary aria-label="Jazyk: Čeština"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10"></path></svg><span>Čeština</span></summary>
+        <nav aria-label="Jazyk">
+          <a href="../../install/" lang="en" hreflang="en">English</a>
+          <a href="../../install/sk/" lang="sk" hreflang="sk">Slovenčina</a>
+          <a href="../../install/cs/" lang="cs" hreflang="cs" aria-current="page">Čeština</a>
+        </nav>
+      </details>
+      <button class="theme" id="theme" type="button" data-light="Světlý režim" data-dark="Tmavý režim" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
+        <span></span>
+      </button>
     </div>
   </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Nainstaluj si HoppyBrew</h1>
+      <p class="lead">HoppyBrew běží na tvém počítači. Telefon a ostatní počítače v domácnosti ho otevřou v prohlížeči. Je zdarma a předem není potřeba nic vyplňovat.</p>
+    </div>
+  </div>
 
   <main id="main" class="wrap">
     <section aria-labelledby="start">
@@ -224,7 +243,7 @@ docker compose up -d</code></pre>
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>© 2026 Asbjorn Bordoy · Licence <a href="https://github.com/boroylab/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
-      <p><a href="../../">hoppybrew.eu</a></p>
+      <p><a href="../../cs/">hoppybrew.eu</a></p>
     </div>
   </footer>
 

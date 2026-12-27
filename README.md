@@ -8,12 +8,16 @@ The [shared recipes](https://github.com/boroylab/recipes) stay at
 repository called `boroylab.github.io`: GitHub would then redirect the recipes too,
 and the app refuses redirects when it fetches them.
 
-- `index.html`: the front page
+- `index.html`, `sk/index.html` and `cs/index.html`: the front page in English, Slovak and
+  Czech. The three have the same parts in the same order: change them together
 - `install/`, `install/sk/` and `install/cs/`: the installation guide in English, Slovak and
   Czech. The three have the same parts in the same order: change them together. The words
   of buttons and pages are the app's own (its `public/locales/`)
-- `assets/theme.js` and `assets/page.js`: the light and dark button and the copy buttons,
-  for all pages
+- The bar on top is the same on all six pages: menu, language, light and dark. Its language
+  menu goes to the same page in the other language
+- `assets/theme.js` and `assets/page.js`: the light and dark button, the language menu and the
+  copy buttons, for all pages
+- `assets/front.js`: the films and the large screenshots of the front pages
 - `assets/style.css`: all styling (no web fonts, no external requests)
 - `assets/dark.css`: the dark colours. The page follows the computer's setting; the
   button at the top changes it, and the browser remembers the choice

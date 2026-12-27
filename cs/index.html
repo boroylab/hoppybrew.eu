@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoppyBrew: tvoje recepty, tvůj server, tvoje data</title>
+  <meta name="description" content="HoppyBrew je bezplatná aplikace s otevřeným kódem pro domácí vaření piva a cideru: recepty, sdílené recepty, záznamy z vaření, kvašení, kolo chutí, deník ochutnávek a další. Běží v Dockeru na tvém vlastním serveru.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ebf3fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1420" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://hoppybrew.eu/cs/">
+  <link rel="alternate" hreflang="en" href="https://hoppybrew.eu/">
+  <link rel="alternate" hreflang="sk" href="https://hoppybrew.eu/sk/">
+  <link rel="alternate" hreflang="cs" href="https://hoppybrew.eu/cs/">
+  <link rel="alternate" hreflang="x-default" href="https://hoppybrew.eu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoppyBrew">
+  <meta property="og:title" content="HoppyBrew: tvoje recepty, tvůj server, tvoje data">
+  <meta property="og:description" content="Bezplatná aplikace s otevřeným kódem pro domácí vaření piva a cideru, na tvém vlastním serveru.">
+  <meta property="og:url" content="https://hoppybrew.eu/cs/">
+  <meta property="og:image" content="https://hoppybrew.eu/images/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Logo HoppyBrew: pivní půllitr s chmelovou šišticí">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+  <link rel="apple-touch-icon" href="../images/logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Přeskočit na obsah</a>
+
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="home" href="../cs/"><img src="../images/icon-small.svg" width="36" height="36" alt="">HoppyBrew</a>
+      <nav class="menu" aria-label="Hlavní nabídka">
+        <a href="#features">Funkce</a>
+        <a href="#screenshots">Ukázky</a>
+        <a href="../install/cs/">Instalace</a>
+        <a href="#help">Pomoc</a>
+        <a href="#support">Podpora</a>
+      </nav>
+      <details class="lang" id="lang">
+        <summary aria-label="Jazyk: Čeština"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10"></path></svg><span>Čeština</span></summary>
+        <nav aria-label="Jazyk">
+          <a href="../" lang="en" hreflang="en">English</a>
+          <a href="../sk/" lang="sk" hreflang="sk">Slovenčina</a>
+          <a href="../cs/" lang="cs" hreflang="cs" aria-current="page">Čeština</a>
+        </nav>
+      </details>
+      <button class="theme" id="theme" type="button" data-light="Světlý režim" data-dark="Tmavý režim" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path></path></svg>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <img class="hero-logo" src="../images/logo.png" width="240" height="240" alt="Logo HoppyBrew">
+      <div>
+        <h1>HoppyBrew</h1>
+        <p class="tagline">Tvoje recepty, tvůj server, tvoje data.</p>
+        <p class="lead">
+          Bezplatná aplikace pro domácí vaření piva a cideru: recepty, sdílené
+          recepty, den vaření, kvašení, kolo chutí a deník ochutnávek. Běží
+          v Dockeru na tvém vlastním počítači: nikde jinde si nezakládáš účet
+          a neplatíš žádné předplatné.
+          Česky, slovensky a anglicky.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="../install/cs/">Začít</a>
+          <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">Zobrazit na GitHubu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title" class="band">Od receptu po sklenici</h2>
+      <h3 id="film-plan-title">Od nápadu po nákupní seznam</h3>
+      <video width="1600" height="1000" poster="../images/film-plan.webp" preload="none" muted loop playsinline controls aria-labelledby="film-plan-title" aria-describedby="film-plan-text">
+        <source src="../video/plan.mp4" type="video/mp4">
+      </video>
+      <p id="film-plan-text">Naplánuj várku za 53 sekund: najdi recept, přizpůsob si ho, porovnej obchody, jestli chceš, zeptej se AI, a objednej, co chybí.</p>
+      <h3 id="film-brew-title">Od balíku po sklenici</h3>
+      <video width="1600" height="1000" poster="../images/film-brew.webp" preload="none" muted loop playsinline controls aria-labelledby="film-brew-title" aria-describedby="film-brew-text">
+        <source src="../video/brew.mp4" type="video/mp4">
+      </video>
+      <p id="film-brew-text">Uvař ji za 45 sekund: dej balík na sklad, projdi dnem vaření, sleduj kvašení, zjisti, kdy je pivo nasycené, a ochutnej výsledek.</p>
+    </section>
+
+    <section class="wrap" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" class="band">Funkce</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Recepty</h3>
+          <p>Piš recepty na pivo a cider. OG, FG, alkohol, IBU a barva se počítají průběžně, recept se porovná se stylem a dá se načíst z BeerXML.</p>
+        </article>
+        <article class="card">
+          <h3>Sdílené recepty</h3>
+          <p>Procházej veřejnou sbírku receptů na pivo a cider, zkopíruj si některý ke svým, sdílej vlastní a ohodnoť ty, které jsi uvařil.</p>
+        </article>
+        <article class="card">
+          <h3>Várky a den vaření</h3>
+          <p>Sleduj várku od plánování přes den vaření a kvašení až po stáčení. Dnem vaření tě vede seznam kroků s časovačem.</p>
+        </article>
+        <article class="card">
+          <h3>Cider</h3>
+          <p>Recepty ze šťávy místo sladu, se dnem moštu, stabilizací a doslazením.</p>
+        </article>
+        <article class="card">
+          <h3>Sledování kvašení</h3>
+          <p>Zapisuj hustotu, teplotu a pH ručně nebo z iSpindelu, drž se plánu kvašení a všechno vidíš v jednom grafu.</p>
+        </article>
+        <article class="card">
+          <h3>Kolo chutí</h3>
+          <p>86 chutí piva a cideru běžnými slovy. Uvidíš, jaké chutě by měly dát tvoje suroviny a jak se časem mění.</p>
+        </article>
+        <article class="card">
+          <h3>Deník ochutnávek</h3>
+          <p>Fotky a poznámky k pivům a ciderům, které ochutnáš jinde. Funguje i bez internetu a svůj deník vidíš jen ty.</p>
+        </article>
+        <article class="card">
+          <h3>AI chat <span style="font-size:.8em;font-weight:normal">(nepovinný)</span></h3>
+          <p>Ptej se na svoje recepty, várky a zásoby a nech si navrhnout recept nebo změnu, s vlastním účtem u poskytovatele AI.</p>
+        </article>
+        <article class="card">
+          <h3>Sklad</h3>
+          <p>Zásoby se vedou podle nákupů a spotřeby, s inventurou, upozorněním, když něco dochází, nákupním seznamem a přehledem výdajů.</p>
+        </article>
+        <article class="card">
+          <h3>Produkty a dodavatelé</h3>
+          <p>Vlastní katalog produktů s cenami a jejich vývojem, načtením a uložením do CSV a přiřazením k surovinám.</p>
+        </article>
+        <article class="card">
+          <h3>Profily a styly</h3>
+          <p>Profily vybavení, rmutování, kvašení a vody, které použiješ znovu. Procházej styly piva a cideru s jejich obvyklými hodnotami.</p>
+        </article>
+        <article class="card">
+          <h3>Kalkulačky</h3>
+          <p>Alkohol, IBU, barva, voda na vystírku, cukr na dokvašení, dávka kvasnic, ředění, úprava vody, chmelení a stárnutí chmele.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="screenshots" aria-labelledby="screenshots-title">
+      <h2 id="screenshots-title" class="band">Ukázky</h2>
+      <div class="shots">
+        <figure>
+          <a class="zoom" href="../images/shot-dashboard-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../images/shot-dashboard-dark.webp">
+              <img src="../images/shot-dashboard-light.webp" width="1200" height="750" loading="lazy" alt="Přehled v HoppyBrew s rozběhnutými várkami a měřeními kvašení">
+            </picture>
+          </a>
+          <figcaption>Přehled</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../images/shot-recipe-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../images/shot-recipe-dark.webp">
+              <img src="../images/shot-recipe-light.webp" width="1200" height="750" loading="lazy" alt="Recept se slady, chmelem, kvasnicemi a vypočítanými hodnotami">
+            </picture>
+          </a>
+          <figcaption>Recepty</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../images/shot-fermentation-light.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../images/shot-fermentation-dark.webp">
+              <img src="../images/shot-fermentation-light.webp" width="1200" height="750" loading="lazy" alt="Kvasící várka s hustotou a teplotou z iSpindelu">
+            </picture>
+          </a>
+          <figcaption>Sledování kvašení</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../images/inventory.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../images/inventory-dark.webp">
+              <img src="../images/inventory.webp" width="1200" height="750" loading="lazy" alt="Sklad s celkovou hodnotou zásob, upozorněními na to, co dochází nebo se kazí, a posledními nákupy">
+            </picture>
+          </a>
+          <figcaption>Sklad</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../images/phone-dashboard.webp">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../images/phone-dashboard-dark.webp">
+              <img src="../images/phone-dashboard.webp" width="400" height="750" loading="lazy" alt="Přehled HoppyBrew v telefonu" style="max-width:280px;margin-inline:auto">
+            </picture>
+          </a>
+          <figcaption>V telefonu</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="install" aria-labelledby="install-title">
+      <h2 id="install-title" class="band">Instalace</h2>
+      <p>HoppyBrew běží na tvém počítači: Windows, Mac, Raspberry Pi, NAS nebo linuxový server. Telefon ho otevře v prohlížeči.</p>
+      <ol class="steps">
+        <li><strong>Nainstaluj Docker,</strong> bezplatný program, ve kterém HoppyBrew běží.</li>
+        <li><strong>Spusť HoppyBrew</strong> jedním souborem. Není potřeba nic vyplňovat.</li>
+        <li><strong>Otevři ho</strong> a zvol si jméno a heslo.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-primary" href="../install/cs/">Návod k instalaci</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="band">Proč HoppyBrew</h2>
+      <ul class="why">
+        <li><strong>Tvoje data jsou tvoje.</strong> Recepty a záznamy z vaření jsou v tvé databázi, ne na cizích serverech.</li>
+        <li><strong>Otevřený kód.</strong> Pod licencí GNU AGPL v3.0: čti ho, měň ho, sdílej ho.</li>
+        <li><strong>Běží u tebe.</strong> Jeden kontejner s aplikací a PostgreSQL, na domácím serveru nebo NAS.</li>
+        <li><strong>Bez předplatného.</strong> Zdarma, bez zakládání účtu a bez placených funkcí.</li>
+      </ul>
+    </section>
+
+    <section class="wrap split" aria-label="Podpora a pomoc">
+      <div class="panel" id="support">
+        <h2 class="band">Podpora</h2>
+        <p>HoppyBrew je zdarma a tvoje data nechává na tvém serveru. Dary pomáhají, aby se o něj měl kdo starat.</p>
+        <p>Přispět můžeš jednou nebo pravidelně: přes Liberapay zaplatíš jednu částku, nebo podpoříš projekt každý týden, měsíc či rok.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://liberapay.com/asbjorn">Podpořit HoppyBrew přes Liberapay</a>
+        </div>
+      </div>
+      <div class="panel" id="help">
+        <h2 class="band">Pomoc a nápady</h2>
+        <p>Otázky, nápady a to, čím se chceš pochlubit, piš do <a href="https://github.com/boroylab/hoppybrew/discussions">diskuzí na GitHubu</a>, klidně česky. Chybu nahlas <a href="https://github.com/boroylab/hoppybrew/issues">tady</a>. Co se chystá, najdeš v <a href="https://github.com/boroylab/hoppybrew/blob/main/ROADMAP.md">plánu</a> (anglicky).</p>
+        <p><a href="https://boroylab.github.io/recipes/">Sbírku sdílených receptů</a> si prohlédneš v prohlížeči nebo jako soubory na <a href="https://github.com/boroylab/recipes">GitHubu</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Asbjorn Bordoy · Licence <a href="https://github.com/boroylab/hoppybrew/blob/main/LICENSE.txt">GNU AGPL v3.0</a></p>
+      <p><a href="https://github.com/boroylab/hoppybrew">HoppyBrew na GitHubu</a></p>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Ukázka">
+    <div class="viewer-bar">
+      <p id="viewer-title" aria-live="polite"></p>
+      <button type="button" id="viewer-zoom" aria-pressed="false" data-in="Přiblížit" data-out="Oddálit">Přiblížit</button>
+      <button type="button" id="viewer-close">Zavřít</button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage"><img id="viewer-img" alt=""></div>
+    <button type="button" class="viewer-step prev" id="viewer-prev" aria-label="Předchozí ukázka">&#8249;</button>
+    <button type="button" class="viewer-step next" id="viewer-next" aria-label="Další ukázka">&#8250;</button>
+  </dialog>
+
+  <script src="../assets/page.js"></script>
+  <script src="../assets/front.js"></script>
+</body>
+</html>

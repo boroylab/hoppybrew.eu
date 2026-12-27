@@ -212,6 +212,7 @@ docker compose up -d</code></pre>
 <pre id="cmd-2"><code>curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
 docker compose up -d</code></pre>
           </div>
+          <p>Změnil sis něco v <code>compose.yaml</code>, například port? Pak soubor nestahuj znovu, jinak o změnu přijdeš. Otevři ho, na konci řádku <code>image: ghcr.io/boroylab/hoppybrew</code> změň jen číslo na <a href="https://github.com/boroylab/hoppybrew/releases/latest">nejnovější verzi</a> a spusť <code>docker compose up -d</code>.</p>
         </li>
         <li><b>Mimo domov</b> používej VPN, například Tailscale nebo WireGuard. Neotvírej port 3010 v routeru.</li>
         <li><b>Zastavíš ho</b> příkazem <code>docker compose down</code>. Tvoje data zůstanou. Nikdy nepřidávej <code>-v</code>: to data smaže.</li>

@@ -212,6 +212,7 @@ docker compose up -d</code></pre>
 <pre id="cmd-2"><code>curl -fLO https://github.com/boroylab/hoppybrew/releases/latest/download/compose.yaml
 docker compose up -d</code></pre>
           </div>
+          <p>Changed something in <code>compose.yaml</code> yourself, such as the port? Then do not fetch the file again, or your change is gone. Open it, change only the number at the end of the line <code>image: ghcr.io/boroylab/hoppybrew</code> to that of the <a href="https://github.com/boroylab/hoppybrew/releases/latest">newest version</a>, and run <code>docker compose up -d</code>.</p>
         </li>
         <li><b>From outside the house</b>, use a VPN such as Tailscale or WireGuard. Do not open port 3010 in your router.</li>
         <li><b>Stop it</b> with <code>docker compose down</code>. Your data stays. Never add <code>-v</code>: that deletes the data.</li>

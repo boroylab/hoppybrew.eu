@@ -17,7 +17,8 @@ and the app refuses redirects when it fetches them.
   menu goes to the same page in the other language
 - `assets/theme.js` and `assets/page.js`: the light and dark button, the language menu and the
   copy buttons, for all pages
-- `assets/front.js`: the films and the large screenshots of the front pages
+- `assets/front.js`: the films, the chart of steps above each film and the large screenshots of the
+  front pages. When a film is cut again, change `data-from` and `data-to` of its steps
 - `assets/style.css`: all styling (no web fonts, no external requests)
 - `assets/dark.css`: the dark colours. The page follows the computer's setting; the
   button at the top changes it, and the browser remembers the choice

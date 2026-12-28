@@ -148,17 +148,22 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 .like-app a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; text-align: left; }
 .like-app svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .app-intro { max-width: 44rem; margin: 0 0 1.75rem; }
-.devices { position: relative; width: min(100%, 900px); margin-inline: auto; padding: 0 0 2.5rem; }
-.laptop { width: 90%; padding: 10px 10px 22px; border-radius: 16px 16px 10px 10px; background: #12212f; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-.laptop img { width: 100%; border-radius: 6px; }
-.handset { position: absolute; right: 0; bottom: 0; width: 23%; padding: clamp(3px, .8vw, 8px); border-radius: clamp(12px, 3vw, 28px); background: #12212f; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(6 13 22 / .35); }
-.handset img { width: 100%; border-radius: clamp(9px, 2.4vw, 21px); }
+.devices { position: relative; width: min(100%, 940px); margin-inline: auto; padding: 0 4% 9%; }
+.device { background: #12212f; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(6 13 22 / .35); }
+.device img { width: 100%; }
+.on-pc { padding: clamp(4px, 1vw, 10px) clamp(4px, 1vw, 10px) clamp(9px, 2vw, 22px); border-radius: clamp(8px, 1.6vw, 16px) clamp(8px, 1.6vw, 16px) 10px 10px; }
+.on-pc img { border-radius: 6px; }
+.on-tablet { position: absolute; right: 0; bottom: 0; width: 34%; padding: clamp(4px, 1vw, 11px); border-radius: clamp(9px, 2vw, 22px); }
+.on-tablet img { border-radius: clamp(5px, 1.2vw, 12px); }
+.on-phone { position: absolute; left: 0; bottom: 0; width: 18%; padding: clamp(2px, .7vw, 7px); border-radius: clamp(9px, 2.6vw, 26px); }
+.on-phone img { border-radius: clamp(7px, 2vw, 20px); }
 .platforms { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: 0; margin: 1.5rem 0 2rem; }
-.platforms li { padding: .3rem 1.1rem; border: 1px solid var(--primary-line); border-radius: 999px; font-weight: 600; color: var(--primary-strong); }
+.platforms li { padding: .35rem 1.2rem; border: 1px solid var(--primary-line); border-radius: 999px; }
+.platforms strong { margin-right: .35rem; color: var(--primary-strong); }
 .app-how-box h3 { margin: 1.75rem 0 .5rem; font-size: 1.35rem; }
 .app-how { padding-left: 1.2rem; margin: 0; }
 .app-how li { margin: .4rem 0; }
-@media (max-width: 640px) { .handset { width: 27%; } }
+@media (max-width: 640px) { .on-tablet { width: 37%; } .on-phone { width: 21%; } }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }

@@ -143,6 +143,19 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
   .hero .actions { justify-content: center; }
 }
 
+/* It installs like an app */
+.like-app { margin: 1.25rem 0 0; }
+.like-app a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; text-align: left; }
+.like-app svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.app-beside { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.app-beside > div > p:first-child { margin-top: 0; }
+.app-beside h3 { margin: 1.75rem 0 .5rem; font-size: 1.35rem; }
+.app-how { padding-left: 1.2rem; margin: 0; }
+.app-how li { margin: .4rem 0; }
+.handset { max-width: 250px; margin-inline: auto; padding: 9px; border-radius: 34px; background: #12212f; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.handset img { border-radius: 26px; }
+@media (max-width: 800px) { .app-beside { grid-template-columns: minmax(0, 1fr); } }
+
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .btn {
@@ -253,7 +266,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 
 /* Install */
-code { font-family: var(--mono); font-size: .92em; background: var(--accent); padding: .1em .35em; border-radius: 5px; }
+code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .92em; background: var(--accent); padding: .1em .35em; border-radius: 5px; }
 .code { position: relative; margin: 1rem 0; }
 .code pre {
   margin: 0; overflow-x: auto;

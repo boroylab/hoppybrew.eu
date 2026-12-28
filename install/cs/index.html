@@ -192,6 +192,20 @@ docker compose up -d</code></pre>
         <figcaption>U tebe tam bude adresa tvého počítače.</figcaption>
       </figure>
       <p>Telefon se nepřipojí? Obvykle ho blokuje firewall počítače. Povol ve své síti port 3010.</p>
+      <h3 id="phone-app">Jako aplikace na ploše telefonu</h3>
+      <p>HoppyBrew může být <a href="../../cs/#app">aplikace s vlastní ikonou</a>. Prohlížeč to dovolí jen na adrese, která začíná na <code>https://</code>, nebo na počítači, na kterém HoppyBrew běží. Jednoduchý způsob, jak ji doma získat, je <a href="https://tailscale.com">Tailscale</a>. Pro osobní použití je zdarma, propojí tvoje vlastní zařízení a v routeru se nic neotevírá. Funguje i mimo domov.</p>
+      <ol>
+        <li>Nainstaluj Tailscale na počítač, na kterém HoppyBrew běží, i do telefonu. Na obou se přihlas stejným účtem.</li>
+        <li>Na počítači napiš do terminálu tento příkaz. V Linuxu dej před něj <code>sudo</code>.
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-app" data-done="Zkopírováno" aria-label="Kopírovat příkazy">Kopírovat</button>
+<pre id="cmd-app"><code>tailscale serve --bg 3010</code></pre>
+            </div>
+            Poprvé ukáže odkaz, kde povolíš https. Název počítače je pak ve veřejném seznamu, proto zvol takový, který o tobě nic neprozradí.</li>
+        <li>Odpoví adresou, například <code>https://mycomputer.tail1234.ts.net</code>. Otevři ji v telefonu se zapnutým Tailscale a přihlas se.</li>
+        <li><b>iPhone a iPad:</b> v Safari klepni na <b>Sdílet</b> a pak na <b>Přidat na plochu</b>. <b>Android:</b> v Chromu klepni na nabídku a pak na <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</li>
+      </ol>
+      <p>Čekají v telefonu ještě nějaké nápoje z Deníku ochutnávek? Otevři nejdřív starou adresu a nech je nahrát.</p>
     </section>
 
     <section aria-labelledby="code">

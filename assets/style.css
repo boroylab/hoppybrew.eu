@@ -147,14 +147,18 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: .01em;
 .like-app { margin: 1.25rem 0 0; }
 .like-app a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; text-align: left; }
 .like-app svg { width: 1.5rem; height: 1.5rem; flex: none; }
-.app-beside { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: center; }
-.app-beside > div > p:first-child { margin-top: 0; }
-.app-beside h3 { margin: 1.75rem 0 .5rem; font-size: 1.35rem; }
+.app-intro { max-width: 44rem; margin: 0 0 1.75rem; }
+.devices { position: relative; width: min(100%, 900px); margin-inline: auto; padding: 0 0 2.5rem; }
+.laptop { width: 90%; padding: 10px 10px 22px; border-radius: 16px 16px 10px 10px; background: #12212f; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.laptop img { width: 100%; border-radius: 6px; }
+.handset { position: absolute; right: 0; bottom: 0; width: 23%; padding: clamp(3px, .8vw, 8px); border-radius: clamp(12px, 3vw, 28px); background: #12212f; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(6 13 22 / .35); }
+.handset img { width: 100%; border-radius: clamp(9px, 2.4vw, 21px); }
+.platforms { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: 0; margin: 1.5rem 0 2rem; }
+.platforms li { padding: .3rem 1.1rem; border: 1px solid var(--primary-line); border-radius: 999px; font-weight: 600; color: var(--primary-strong); }
+.app-how-box h3 { margin: 1.75rem 0 .5rem; font-size: 1.35rem; }
 .app-how { padding-left: 1.2rem; margin: 0; }
 .app-how li { margin: .4rem 0; }
-.handset { max-width: 250px; margin-inline: auto; padding: 9px; border-radius: 34px; background: #12212f; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-.handset img { border-radius: 26px; }
-@media (max-width: 800px) { .app-beside { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .handset { width: 27%; } }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }

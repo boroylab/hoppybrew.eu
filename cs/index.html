@@ -74,38 +74,52 @@
           <a class="btn btn-primary" href="../install/cs/">Začít</a>
           <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">Zobrazit na GitHubu</a>
         </div>
-        <p class="like-app"><a href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M12 6v7M9 10.5l3 3 3-3M11 18h2"></path></svg>Nainstaluješ ho jako aplikaci do telefonu, tabletu i počítače. Bez obchodu s aplikacemi.</a></p>
+        <p class="like-app"><a href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M12 6v7M9 10.5l3 3 3-3M11 18h2"></path></svg>Jedna aplikace pro iPhone, Android, Windows, Mac i Linux. Bez obchodu s aplikacemi.</a></p>
       </div>
     </div>
   </div>
 
   <main id="main">
     <section class="wrap" id="app" aria-labelledby="app-title">
-      <h2 id="app-title" class="band">Používej ho jako aplikaci</h2>
-      <div class="app-beside">
-        <div>
-          <p>HoppyBrew je webová aplikace, kterou si můžeš nainstalovat (PWA). Má vlastní ikonu a otevírá se ve vlastním okně, bez prohlížeče kolem.</p>
-          <ul class="why">
-            <li><strong>Vlastní ikona</strong> Na ploše telefonu nebo tabletu a v nabídce Start, v Docku nebo na hlavním panelu počítače.</li>
-            <li><strong>Bez obchodu s aplikacemi</strong> Nainstaluješ ho přímo ze svého HoppyBrew. Odtud přicházejí i aktualizace a aplikace se zeptá, než přejde na novou verzi.</li>
-            <li><strong>V kapse</strong> Odškrtávej den vaření u hrnce a zapiš měření u kvasné nádoby. Deník ochutnávek funguje i bez připojení.</li>
-          </ul>
-          <h3>Jak ho nainstalovat</h3>
-          <ul class="app-how">
-            <li><strong>iPhone a iPad:</strong> otevři HoppyBrew v Safari, klepni na <b>Sdílet</b> a pak na <b>Přidat na plochu</b>.</li>
-            <li><strong>Android:</strong> otevři ho v Chromu, klepni na nabídku a pak na <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</li>
-            <li><strong>Windows, Mac a Linux:</strong> otevři ho v Chromu nebo Edgi a klikni na ikonu instalace v adresním řádku.</li>
-          </ul>
-          <p>Na počítači, na kterém HoppyBrew běží, to funguje hned. Ostatní zařízení potřebují adresu, která začíná na <code>https://</code>. Návod ukazuje, jak ji doma získat zdarma.</p>
-          <div class="actions">
-            <a class="btn btn-ghost" href="../install/cs/#phone-app">HoppyBrew v telefonu</a>
-          </div>
+      <h2 id="app-title" class="band">Jedna aplikace na všech zařízeních</h2>
+      <p class="app-intro">Várku naplánuj na notebooku, den vaření odškrtávej na tabletu u hrnce a kvašení sleduj v telefonu. Všude je to stejný HoppyBrew, se stejnými recepty a stejnou várkou, vždy aktuální.</p>
+      <div class="devices">
+        <div class="laptop">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../images/shot-dashboard-dark.webp">
+            <img src="../images/shot-dashboard-light.webp" width="1200" height="750" alt="Přehled HoppyBrew na notebooku">
+          </picture>
         </div>
         <div class="handset">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="../images/phone-dashboard-dark.webp">
             <img src="../images/phone-dashboard.webp" width="780" height="1688" alt="Přehled HoppyBrew v telefonu">
           </picture>
+        </div>
+      </div>
+      <ul class="platforms">
+        <li>iPhone</li>
+        <li>iPad</li>
+        <li>Android</li>
+        <li>Windows</li>
+        <li>Mac</li>
+        <li>Linux</li>
+      </ul>
+      <ul class="why">
+        <li><strong>Funguje na všem</strong> Stačí moderní prohlížeč. Stránky se přizpůsobí telefonu, tabletu i velké obrazovce.</li>
+        <li><strong>Nainstaluješ ho jako aplikaci</strong> Vlastní ikona a vlastní okno, bez prohlížeče kolem. HoppyBrew je webová aplikace, kterou si můžeš nainstalovat (PWA).</li>
+        <li><strong>Bez obchodu s aplikacemi</strong> Nainstaluj ho přímo ze svého HoppyBrew, na kolik zařízení chceš. Odtud přicházejí i aktualizace.</li>
+      </ul>
+      <div class="app-how-box">
+        <h3>Jak ho nainstalovat</h3>
+        <ul class="app-how">
+          <li><strong>iPhone a iPad:</strong> otevři HoppyBrew v Safari, klepni na <b>Sdílet</b> a pak na <b>Přidat na plochu</b>.</li>
+          <li><strong>Android:</strong> otevři ho v Chromu, klepni na nabídku a pak na <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</li>
+          <li><strong>Windows, Mac a Linux:</strong> otevři ho v Chromu nebo Edgi a klikni na ikonu instalace v adresním řádku.</li>
+        </ul>
+        <p>Na počítači, na kterém HoppyBrew běží, to funguje hned. Ostatní zařízení potřebují adresu, která začíná na <code>https://</code>. Návod ukazuje, jak ji doma získat zdarma.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="../install/cs/#phone-app">HoppyBrew v telefonu</a>
         </div>
       </div>
     </section>

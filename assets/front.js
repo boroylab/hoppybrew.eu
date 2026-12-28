@@ -22,6 +22,53 @@
   films.forEach(function (film) { observer.observe(film) })
 })()
 
+// The chart of a film's steps: the step on screen lights up, and pressing one plays
+// just that part and then waits. Without this script a step opens the film there.
+;(function () {
+  document.querySelectorAll('.flow').forEach(function (flow) {
+    var film = document.getElementById('film-' + flow.dataset.film)
+    var steps = Array.from(flow.querySelectorAll('a'))
+    var stopAt = null
+    function show() {
+      var now = film.currentTime + .05
+      steps.forEach(function (step) {
+        if (now >= +step.dataset.from && now < +step.dataset.to) step.setAttribute('aria-current', 'step')
+        else step.removeAttribute('aria-current')
+      })
+    }
+    film.addEventListener('timeupdate', function () {
+      if (stopAt !== null && !film.seeking && film.currentTime >= stopAt) {
+        stopAt = null
+        film.pause()
+        return // the step stays lit
+      }
+      show()
+    })
+    steps.forEach(function (step) {
+      step.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return
+        event.preventDefault()
+        // It fades into the next step at the end: stop before that.
+        stopAt = null
+        var start = function () {
+          film.currentTime = +step.dataset.from + .4
+          stopAt = +step.dataset.to - .4
+          show()
+          var started = film.play()
+          if (started) started.catch(function () {})
+        }
+        if (film.readyState) start()
+        else {
+          film.addEventListener('loadedmetadata', start, { once: true })
+          film.load()
+        }
+        var box = film.getBoundingClientRect()
+        if (box.top < 0 || box.bottom > window.innerHeight) film.scrollIntoView({ block: 'center' })
+      })
+    })
+  })
+})()
+
 // Screenshots open large over the page. A click on the large one zooms in
 // where you clicked. Without this script each one is a link to its picture.
 ;(function () {

@@ -192,6 +192,20 @@ docker compose up -d</code></pre>
         <figcaption>Yours shows the address of your own computer.</figcaption>
       </figure>
       <p>Does the phone not get through? Then the computer’s firewall usually stops it. Allow port 3010 in your own network.</p>
+      <h3 id="phone-app">As an app on the home screen</h3>
+      <p>HoppyBrew can be <a href="../#app">an app with its own icon</a>. A browser only allows that at an address that starts with <code>https://</code>, or on the computer HoppyBrew runs on. An easy way to get one at home is <a href="https://tailscale.com">Tailscale</a>. It is free for personal use, connects your own devices with each other, and nothing is opened in your router. It also works away from home.</p>
+      <ol>
+        <li>Install Tailscale on the computer that runs HoppyBrew and on your phone. Sign in on both with the same account.</li>
+        <li>On the computer, type this in a terminal. On Linux write <code>sudo</code> in front.
+            <div class="code">
+              <button class="copy" type="button" data-copy="cmd-app" data-done="Copied" aria-label="Copy the commands">Copy</button>
+<pre id="cmd-app"><code>tailscale serve --bg 3010</code></pre>
+            </div>
+            The first time it shows a link where you allow https. The name of the computer is then in a public list, so choose one that says nothing about you.</li>
+        <li>It answers with an address such as <code>https://mycomputer.tail1234.ts.net</code>. Open it on the phone, with Tailscale switched on, and sign in.</li>
+        <li><b>iPhone and iPad:</b> in Safari tap <b>Share</b>, then <b>Add to Home Screen</b>. <b>Android:</b> in Chrome tap the menu, then <b>Install app</b> or <b>Add to home screen</b>.</li>
+      </ol>
+      <p>Do drinks in your Tasting Journal still wait on the phone? Open the old address first and let them upload.</p>
     </section>
 
     <section aria-labelledby="code">

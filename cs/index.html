@@ -74,11 +74,59 @@
           <a class="btn btn-primary" href="../install/cs/">Začít</a>
           <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">Zobrazit na GitHubu</a>
         </div>
+        <p class="like-app"><a href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M12 6v7M9 10.5l3 3 3-3M11 18h2"></path></svg>Jedna aplikace pro počítač, tablet i mobil. Bez obchodu s aplikacemi.</a></p>
       </div>
     </div>
   </div>
 
   <main id="main">
+    <section class="wrap" id="app" aria-labelledby="app-title">
+      <h2 id="app-title" class="band">Jedna aplikace na počítači, tabletu i v mobilu</h2>
+      <p class="app-intro">Várku naplánuj na počítači, den vaření odškrtávej na tabletu u hrnce a kvašení sleduj v telefonu. Všude je to stejný HoppyBrew, se stejnými recepty a stejnou várkou, vždy aktuální.</p>
+      <div class="devices">
+        <div class="device on-pc">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../images/device-pc-dark.webp">
+            <img src="../images/device-pc-light.webp" width="1200" height="750" alt="Várky v HoppyBrew na počítači">
+          </picture>
+        </div>
+        <div class="device on-tablet">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../images/device-tablet-dark.webp">
+            <img src="../images/device-tablet-light.webp" width="700" height="933" alt="Den vaření v HoppyBrew na tabletu">
+          </picture>
+        </div>
+        <div class="device on-phone">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../images/device-phone-dark.webp">
+            <img src="../images/device-phone-light.webp" width="500" height="1082" alt="Kvašení v HoppyBrew v telefonu">
+          </picture>
+        </div>
+      </div>
+      <ul class="platforms">
+        <li><strong>Počítač</strong> Windows, Mac, Linux</li>
+        <li><strong>Tablet</strong> iPad, Android</li>
+        <li><strong>Mobil</strong> iPhone, Android</li>
+      </ul>
+      <ul class="why">
+        <li><strong>Funguje na všem</strong> Stačí moderní prohlížeč. Stránky se přizpůsobí telefonu, tabletu i velké obrazovce.</li>
+        <li><strong>Nainstaluješ ho jako aplikaci</strong> Vlastní ikona a vlastní okno, bez prohlížeče kolem. HoppyBrew je webová aplikace, kterou si můžeš nainstalovat (PWA).</li>
+        <li><strong>Bez obchodu s aplikacemi</strong> Nainstaluj ho přímo ze svého HoppyBrew, na kolik zařízení chceš. Odtud přicházejí i aktualizace.</li>
+      </ul>
+      <div class="app-how-box">
+        <h3>Jak ho nainstalovat</h3>
+        <ul class="app-how">
+          <li><strong>iPhone a iPad:</strong> otevři HoppyBrew v Safari, klepni na <b>Sdílet</b> a pak na <b>Přidat na plochu</b>.</li>
+          <li><strong>Android:</strong> otevři ho v Chromu, klepni na nabídku a pak na <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</li>
+          <li><strong>Windows, Mac a Linux:</strong> otevři ho v Chromu nebo Edgi a klikni na ikonu instalace v adresním řádku.</li>
+        </ul>
+        <p>Na počítači, na kterém HoppyBrew běží, to funguje hned. Ostatní zařízení potřebují adresu, která začíná na <code>https://</code>. Návod ukazuje, jak ji doma získat zdarma.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="../install/cs/#phone-app">HoppyBrew v telefonu</a>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title" class="band">Od receptu po sklenici</h2>
       <h3 id="film-plan-title">Od nápadu po nákupní seznam</h3>
@@ -200,7 +248,7 @@
 
     <section class="wrap" id="install" aria-labelledby="install-title">
       <h2 id="install-title" class="band">Instalace</h2>
-      <p>HoppyBrew běží na tvém počítači: Windows, Mac, Raspberry Pi, NAS nebo linuxový server. Telefon ho otevře v prohlížeči.</p>
+      <p>HoppyBrew běží na tvém počítači: Windows, Mac, Raspberry Pi, NAS nebo linuxový server. Telefon ho otevře v prohlížeči nebo <a href="#app">jako aplikaci</a>.</p>
       <ol class="steps">
         <li><strong>Nainstaluj Docker,</strong> bezplatný program, ve kterém HoppyBrew běží.</li>
         <li><strong>Spusť HoppyBrew</strong> jedním souborem. Není potřeba nic vyplňovat.</li>

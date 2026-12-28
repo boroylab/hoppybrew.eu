@@ -74,11 +74,59 @@
           <a class="btn btn-primary" href="install/">Get started</a>
           <a class="btn btn-ghost" href="https://github.com/boroylab/hoppybrew">View on GitHub</a>
         </div>
+        <p class="like-app"><a href="#app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M12 6v7M9 10.5l3 3 3-3M11 18h2"></path></svg>One app for PC, tablet and mobile. No app store needed.</a></p>
       </div>
     </div>
   </div>
 
   <main id="main">
+    <section class="wrap" id="app" aria-labelledby="app-title">
+      <h2 id="app-title" class="band">One app on PC, tablet and mobile</h2>
+      <p class="app-intro">Plan the brew on your PC, tick off the brew day on a tablet by the kettle, and check the fermenter from your phone. It is the same HoppyBrew everywhere, with the same recipes and the same batch, always up to date.</p>
+      <div class="devices">
+        <div class="device on-pc">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/device-pc-dark.webp">
+            <img src="images/device-pc-light.webp" width="1200" height="750" alt="The batches in HoppyBrew on a PC">
+          </picture>
+        </div>
+        <div class="device on-tablet">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/device-tablet-dark.webp">
+            <img src="images/device-tablet-light.webp" width="700" height="933" alt="Brew day in HoppyBrew on a tablet">
+          </picture>
+        </div>
+        <div class="device on-phone">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/device-phone-dark.webp">
+            <img src="images/device-phone-light.webp" width="500" height="1082" alt="A fermentation in HoppyBrew on a phone">
+          </picture>
+        </div>
+      </div>
+      <ul class="platforms">
+        <li><strong>PC</strong> Windows, Mac, Linux</li>
+        <li><strong>Tablet</strong> iPad, Android</li>
+        <li><strong>Mobile</strong> iPhone, Android</li>
+      </ul>
+      <ul class="why">
+        <li><strong>Works on everything</strong> If it has a modern browser, it runs HoppyBrew. The pages fit a phone, a tablet and a big screen.</li>
+        <li><strong>Installs like an app</strong> Its own icon and its own window, without the browser around it. HoppyBrew is a web app you can install (a PWA).</li>
+        <li><strong>No app store</strong> Install it straight from your own HoppyBrew, on as many devices as you like. Updates come from there too.</li>
+      </ul>
+      <div class="app-how-box">
+        <h3>How to install it</h3>
+        <ul class="app-how">
+          <li><strong>iPhone and iPad:</strong> open HoppyBrew in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+          <li><strong>Android:</strong> open it in Chrome, tap the menu, then <b>Install app</b> or <b>Add to home screen</b>.</li>
+          <li><strong>Windows, Mac and Linux:</strong> open it in Chrome or Edge and click the install icon in the address bar.</li>
+        </ul>
+        <p>On the computer that runs HoppyBrew this works right away. Other devices need an address that starts with <code>https://</code>. The guide shows a free way to get one at home.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="install/#phone-app">HoppyBrew on your phone</a>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title" class="band">From recipe to glass</h2>
       <h3 id="film-plan-title">From idea to shopping list</h3>
@@ -200,7 +248,7 @@
 
     <section class="wrap" id="install" aria-labelledby="install-title">
       <h2 id="install-title" class="band">Install</h2>
-      <p>HoppyBrew runs on a computer of yours: Windows, a Mac, a Raspberry Pi, a NAS or a Linux server. Your phone opens it in the browser.</p>
+      <p>HoppyBrew runs on a computer of yours: Windows, a Mac, a Raspberry Pi, a NAS or a Linux server. Your phone opens it in the browser or <a href="#app">as an app</a>.</p>
       <ol class="steps">
         <li><strong>Install Docker,</strong> the free program that runs HoppyBrew.</li>
         <li><strong>Start HoppyBrew</strong> with one file. There is nothing to fill in.</li>

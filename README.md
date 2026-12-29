@@ -33,6 +33,18 @@ Brand assets come from the app repo's `documents/images/brand/`:
 `icon.svg`, `wordmark.svg`, `emblem.svg` and variants. The logo is
 `logo.png` (the hop mug on dark green).
 
+## Licence
+
+The pages' own code (HTML, CSS and scripts) is under the same licence as HoppyBrew: the GNU AGPL,
+version 3 or later. The texts, screenshots, films, logo and the name HoppyBrew are
+© 2024–2026 Asbjorn Bordoy, all rights reserved.
+
+## Ideas and corrections
+
+A wrong word, a broken link or a better translation: tell us in an
+[issue](https://github.com/boroylab/hoppybrew/issues). Changes to the pages are made by the
+maintainer; pull requests from others are not taken for now.
+
 Preview locally:
 
 ```sh
